@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 546" width="960" height="546" role="img" aria-labelledby="title desc">
 <title id="title">How a buyback settles</title>
-<desc id="desc">The DAO holds USDC. Stream Budget increases the offer by 1 USDC an hour up to 24. At hour 18 in this example, a solver delivers 1,000 tokens to the DAO for 18 USDC. The DAO burns the tokens and the offer resets to zero.</desc>
+<desc id="desc">The DAO holds USDC. Stream Budget increases the offer by 100 USDC an hour up to 2,000. At 10 hours 3 minutes in this example, a solver delivers 1,000 tokens to the DAO for 1,005 USDC. The DAO burns the tokens and the offer resets to zero.</desc>
 <metadata><![CDATA[Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
 Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
@@ -156,8 +156,8 @@ text{font-family:Manrope,system-ui,sans-serif;font-weight:600;fill:#001f5c;text-
 <rect x="288" y="22" width="384" height="44" rx="16" fill="#f5f8ff"/><text class="" x="480" y="50" font-size="18">After a fill, the offer resets to zero</text>
 <use href="#budget" transform="translate(162 148) scale(1)"/>
 <text class="heading" x="162" y="278" font-size="23">Stream Budget</text>
-<text class="body" x="162" y="308" font-size="18">The offer grows by 1 USDC</text>
-<text class="body" x="162" y="334" font-size="18">per hour, up to 24 USDC.</text>
+<text class="body" x="162" y="308" font-size="18">At 100 USDC per hour,</text>
+<text class="body" x="162" y="334" font-size="18">the offer caps at 2,000.</text>
 <use href="#exchange" transform="translate(480 148) scale(1)"/>
 <text class="heading" x="480" y="278" font-size="23">Open Fill</text>
 <text class="body" x="480" y="308" font-size="18">The DAO requires at least</text>
@@ -174,8 +174,8 @@ text{font-family:Manrope,system-ui,sans-serif;font-weight:600;fill:#001f5c;text-
 <text class="muted start" x="112" y="471" font-size="18">Holds USDC until the fill</text>
 <text class="heading light start" x="736" y="444" font-size="23">Solver</text>
 <text class="muted start" x="736" y="471" font-size="18">Sources tokens</text>
-<g color="#ffffff"><path d="M357 424H466M570 424H679M679 470H592M444 470H357" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M-7 -6L0 0L-7 6" transform="translate(679 424) rotate(0)" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7 -6L0 0L-7 6" transform="translate(357 470) rotate(180)" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g><text class="light" x="518" y="430" font-size="18">18 USDC</text>
+<g color="#ffffff"><path d="M357 424H451M585 424H679M679 470H592M444 470H357" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-7 -6L0 0L-7 6" transform="translate(679 424) rotate(0)" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7 -6L0 0L-7 6" transform="translate(357 470) rotate(180)" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g><text class="light" x="518" y="430" font-size="18">1,005 USDC</text>
 <text class="light" x="518" y="476" font-size="18">1,000 tokens</text>
 
 </svg>

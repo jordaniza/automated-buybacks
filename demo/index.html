@@ -7,6 +7,10 @@
   <link rel="stylesheet" href="assets/tokens.css">
   <link rel="stylesheet" href="guide.css">
   <script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed')</script>
+  <link rel="stylesheet" href="auction-chart.css">
+  <link rel="stylesheet" href="route.css">
+  <script src="auction-chart.js" defer></script>
+  <script src="route.js" defer></script>
   <script src="simulation.js" defer></script>
 </head>
 <body>
@@ -18,20 +22,22 @@
     <article class="article">
       <p class="label">Automated buybacks</p>
       <h1>How does a buyback work?</h1>
-      <p class="intro">The treasury sets its terms. A solver finds a way to meet them. Follow one purchase from the first USDC offered to the final token burned.</p>
+      <p class="intro">Suppose a protocol allocates 72,000 USDC to buybacks over 30 days. It wants to buy 1,000 tokens at a time and burn them. How much will it spend on each trade?</p>
       <figure>
         <picture>
           <source media="(max-width: 640px)" srcset="diagrams/flow-mobile.svg">
-          <img src="diagrams/flow.svg" alt="The DAO spends 18 USDC for 1,000 tokens. The solver completes the exchange and the DAO burns the tokens in one transaction.">
+          <img src="diagrams/flow.svg" alt="The DAO spends 1,005 USDC for 1,000 tokens. The solver completes the exchange and the DAO burns the tokens in one transaction.">
         </picture>
         <figcaption>In this example, the treasury burns what it buys. A project could also keep the tokens or donate them to a vault.</figcaption>
       </figure>
       <h2>When does the trade clear?</h2>
-      <p>A Stream Budget raises the offer by 1 USDC per hour. Open Fill keeps the minimum purchase at 1,000 tokens. Together they form a reverse Dutch auction.</p>
-      <figure>
+      <p>The Stream Budget makes 2,400 USDC available per day. The offer grows by 100 USDC per hour, up to a cap of 2,000 USDC. Open Fill sets the minimum purchase at 1,000 tokens. Together they form a reverse Dutch auction.</p>
+      <p>At 1 USDC per token, a solver needs 1,000 USDC to source the tokens, 2 USDC for execution costs and 3 USDC for margin. The offer reaches 1,005 USDC after 10 hours and 3 minutes.</p>
+      <p>If no solver accepts, the offer reaches its 2,000 USDC cap after 20 hours. It can stay there indefinitely.</p>
+      <figure class="auction-fallback">
         <picture>
           <source media="(max-width: 640px)" srcset="diagrams/auction-mobile.svg">
-          <img src="diagrams/auction.svg" alt="The offer reaches 18 USDC at hour 18 and resets after a successful fill. If nobody accepts, it rises to 24 USDC and waits there.">
+          <img src="diagrams/auction.svg" alt="The offer reaches 1,005 USDC after 10 hours and 3 minutes and resets after a successful fill. If nobody accepts, it rises to 2,000 USDC and waits there.">
         </picture>
         <figcaption>The dashed line shows what happens if no solver accepts. The cap limits spending without forcing a purchase.</figcaption>
       </figure>
@@ -39,20 +45,11 @@
     <section id="simulation" aria-labelledby="demo-title">
       <p class="label">Interactive simulation</p>
       <h2 id="demo-title">Run a buyback</h2>
-      <p class="article">Play through two days, or drag the clock to jump ahead. Try reducing the cap below the solver’s threshold and watch what happens.</p>
+      <p class="article">Play the auction or drag the clock. Try lowering the cap to 900 USDC before the first fill.</p>
       <div class="simulator">
-        <section class="stage" aria-label="Treasury simulation">
-          <div class="scene">
-            <div class="reading">
-              <h3 class="label">Current offer</h3>
-              <strong id="offer">12.00</strong> <span>USDC</span>
-              <p>for at least <b>1,000</b> tokens</p>
-              <div class="insight">
-                <h3 id="phase">Offer growing</h3>
-                <p id="explanation"></p>
-              </div>
-            </div>
-            <div class="vessel" aria-hidden="true"><span id="cap-title"></span>
+        <div class="stage">
+          <div class="reading">
+            <div class="vessel" aria-hidden="true">
             <svg id="budget" viewBox="0 0 216 264" aria-hidden="true">
               <defs>
                 <linearGradient id="face" x1="0" y1="0" x2="1" y2="1">
@@ -78,37 +75,55 @@
                 <path d="M0 -176 81 -132 0 -88-81 -132Z" fill="none" stroke="var(--color-surface)" stroke-width="1.5" stroke-dasharray="4 4"/>
                 <path d="M0 -88V44" stroke="var(--color-on-dark-muted)" stroke-dasharray="3 4"/>
               </g>
-            </svg></div>
+            </svg>
+            </div>
+            <div>
+              <h3 class="label">Current offer</h3>
+              <strong id="offer">600.00</strong> USDC
+              <p>for <b id="quantity">1,000</b> tokens</p>
+            </div>
           </div>
           <div class="totals">
             <div><span class="label">Fills</span><strong id="fills">0</strong></div>
             <div><span class="label">USDC spent</span><strong id="spent">0</strong></div>
             <div><span class="label" id="route-label">Tokens burned</span><strong id="routed">0</strong></div>
           </div>
+        </div>
+        <div class="chart-panel">
+          <div class="insight"><h3 id="phase"></h3><p id="explanation"></p></div>
+          <div id="auction-chart"></div>
           <div class="player">
             <button id="play" type="button">
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path id="play-icon" fill="currentColor" d="M3 1 15 8 3 15Z"/></svg>
               <span id="play-label">Play</span>
             </button>
-            <input id="clock" type="range" min="0" max="2880" step="5" value="720" aria-label="Simulated time elapsed">
-            <span id="time">12h / 48h</span>
+            <input id="clock" type="range" min="0" max="2880" step="1" value="360" aria-label="Simulated time elapsed">
+            <span id="time">6h 00m</span>
+            <select id="speed" aria-label="Playback speed">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+            <button type="button" id="reset-settings" aria-label="Reset simulation to defaults" title="Reset simulation to defaults">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 2v5h5M2 7a7 7 0 1 1 .5 5"/></svg>
+              <span>Reset</span>
+            </button>
           </div>
-        </section>
-        <form autocomplete="off">
-          <div class="form-head">
-            <h3>Parameters</h3>
-            <button type="button" id="reset-settings">Reset</button>
-          </div>
-          <label><span>Offer growth</span> <span id="rate-label"></span>
-            <input type="range" id="rate" min="0.5" max="2" step="0.5" value="1">
+        </div>
+        <div class="route-panel"><div id="solver-route"></div></div>
+        <form id="parameters" autocomplete="off" aria-label="Buyback parameters">
+          <label>Tokens per fill <span id="demand-label"></span>
+            <input type="range" id="demand" min="500" max="2000" step="250" value="1000">
           </label>
-          <label><span>Offer cap</span> <span id="cap-label"></span>
-            <input type="range" id="cap" min="8" max="40" value="24">
+          <label>Price per token <span id="price-label"></span>
+            <input type="range" id="price" min="0.5" max="2.5" step="0.05" value="1">
           </label>
-          <label><span>Cost of 1,000 tokens</span> <span id="cost-label"></span>
-            <input type="range" id="cost" min="8" max="32" value="16">
+          <label>Offer growth <span id="rate-label"></span>
+            <input type="range" id="rate" min="50" max="300" step="25" value="100">
           </label>
-          <p class="threshold" id="threshold"></p>
+          <label>Offer cap <span id="cap-label"></span>
+            <input type="range" id="cap" min="500" max="4000" step="100" value="2000">
+          </label>
           <label>Destination
             <select id="destination">
               <option value="burned">Burn</option>
@@ -118,7 +133,7 @@
           </label>
         </form>
       </div>
-      <p class="note">Illustrative only. The treasury has ample funding, and one solver fills as soon as the offer covers the fixed token cost plus 2 USDC for execution and margin. Changing a setting replays the scenario from the start up to the selected time.</p>
+      <p class="note">Illustrative quotes. The best pool depends on order size. A solver fills automatically at market value plus 2 USDC for costs and 3 USDC for margin. Edits apply from the selected time and replace later changes. Changing quantity restarts the offer. Replay repeats the timeline. Reset restores defaults.</p>
       <div id="status" role="status" class="sr-only"></div>
     </section>
     <footer class="article">

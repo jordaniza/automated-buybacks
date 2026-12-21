@@ -25,21 +25,23 @@ This allows protocols to maintain a consistent, transparent buyback policy while
 
 ## How does a buyback work?
 
-The treasury sets its terms. A solver finds a way to meet them. Let's follow one purchase from the first USDC offered to the final token burned.
+Suppose a protocol allocates 72,000 USDC to buybacks over 30 days. It wants to buy 1,000 tokens at a time and burn them. How much will it spend on each trade?
 
-![The DAO spends 18 USDC for 1,000 tokens. The solver completes the exchange and the DAO burns the tokens in one transaction.](./demo/diagrams/flow.svg)
+![The DAO spends 1,005 USDC for 1,000 tokens. The solver completes the exchange and the DAO burns the tokens in one transaction.](./demo/diagrams/flow.svg)
 
 ### When does the trade clear?
 
-In this example, a **Stream Budget** raises the offer by 1 USDC per hour, up to a cap of 24 USDC. **Open Fill** sets the minimum purchase at 1,000 tokens. Together they form a reverse Dutch auction.
+The **Stream Budget** makes 2,400 USDC available per day. The offer grows by 100 USDC per hour, up to a cap of 2,000 USDC. **Open Fill** sets the minimum purchase at 1,000 tokens. Together they form a reverse Dutch auction.
 
-Suppose it costs a solver 16 USDC to source those tokens, plus 2 USDC for execution costs and margin. At hour 18, the solver accepts. The DAO checks that it received at least 1,000 tokens and spent no more than the offer. The exchange, burn and reset all settle in a single transaction.
+A solver compares three pools. The best quote is 1,000 USDC for 1,000 tokens. Execution costs another 2 USDC, and the solver wants to earn 3 USDC. After 10 hours and 3 minutes, the offer reaches **1,005 USDC** and the solver accepts.
 
-![The offer reaches 18 USDC at hour 18 and resets after a successful fill. If nobody accepts, it rises to 24 USDC and waits there.](./demo/diagrams/auction.svg)
+The DAO checks that it received at least 1,000 tokens and spent no more than the offer. The exchange, burn and reset all settle in a single transaction.
 
-The dashed line shows what happens if no solver accepts. The cap limits spending without forcing a purchase.
+![The offer resets after a fill at 1,005 USDC. Without a fill, it reaches the 2,000 USDC cap after 20 hours.](./demo/diagrams/auction.svg)
 
-[Try the interactive simulation](./index.html#simulation) in the HTML edition. Open the file in a browser and lower the cap below the solver's threshold to see what happens.
+If no solver accepts, the offer reaches its 2,000 USDC cap after 20 hours. It can stay there indefinitely.
+
+[Try the interactive simulation](./index.html#simulation) in the HTML edition. Compare the three pool quotes, then change the price per token or the quantity per fill. What happens if you lower the cap to 900 USDC before the first fill?
 
 ## Configuring a buyback
 
@@ -63,16 +65,16 @@ Different protocols take different approaches.
 
 In a reverse Dutch auction, the price offered for a fixed quantity of tokens increases over time. Setting a maximum offer allows a protocol to limit the price at which it is willing to buy.
 
-For example, consider a protocol purchasing 1,000 tokens per auction, with a budget accruing at $100 per hour and a maximum offer of $2,000.
+In our example, the treasury offers at most 2,000 USDC for 1,000 tokens. That sets a ceiling of 2 USDC per token. How does the timing change as the market moves?
 
-| Market price | Approximate time to reach market price | Outcome |
-|---|---:|---|
-| $0.50 | 5 hours | More frequent purchases |
-| $1.00 | 10 hours | Less frequent purchases |
-| $1.50 | 15 hours | Less frequent purchases |
-| $2.50 | Never | Auction remains open at the cap |
+| Price per token | Solver needs for 1,000 tokens | Time to fill |
+|---|---:|---:|
+| 0.50 USDC | 505 USDC | 5h 03m |
+| 1.00 USDC | 1,005 USDC | 10h 03m |
+| 1.50 USDC | 1,505 USDC | 15h 03m |
+| 2.50 USDC | 2,505 USDC | No fill at the cap |
 
-*Illustrative example excluding execution costs and solver margins.*
+*Each scenario starts with a fresh offer. The solver accepts as soon as it can cover the tokens, 2 USDC in execution costs and 3 USDC in margin.*
 
 The mechanism naturally buys more tokens when prices are low and fewer when prices are high. A maximum offer introduces an additional constraint, allowing purchases to stop above a predetermined valuation.
 

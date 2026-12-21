@@ -24,6 +24,7 @@ h2 {font-size:var(--text-headline-lg); letter-spacing:-.5px}
 h3 {font-size:var(--text-title); letter-spacing:-.2px}
 p {max-width:72ch; text-wrap:pretty}
 h1+p,h2+p {margin:16px 0 24px}
+article.article p+p {margin-top:12px}
 header {display:flex; align-items:center; justify-content:space-between; height:88px; margin-bottom:40px}
 a {color:var(--color-primary); font-size:14px; font-weight:600; text-decoration:none; padding:12px 0; display:inline-block}
 a:hover {text-decoration:underline; text-underline-offset:4px}
@@ -42,68 +43,83 @@ footer {margin:40px 0 64px; padding-top:24px; border-top:1px solid var(--line)}
 .embed body {width:min(100%,960px)}
 .embed h2 {margin-bottom:24px}
 
+/* Only replace the static illustration once the interactive version is ready. */
+#simulation,header a[href="#simulation"] {display:none}
+@media screen {
+  .interactive #simulation {display:block}
+  .interactive header a[href="#simulation"] {display:inline-flex}
+  .interactive .auction-fallback {display:none}
+}
 .simulator {
-  display:grid; grid-template-columns:minmax(0,1fr) 320px;
-  overflow:hidden; border-radius:var(--radius-lg); box-shadow:var(--shadow-md);
-  font-size:14px; font-variant-numeric:tabular-nums;
+  border:1px solid var(--line); border-radius:var(--radius-lg); box-shadow:var(--shadow-md);
+  font-size:14px; font-variant-numeric:tabular-nums; overflow:hidden;
+  --inset:24px;
 }
 button,input,select {font:inherit; cursor:pointer; border-radius:8px; color:inherit; background:none; border:0; padding:0; min-height:44px}
 button {font-weight:600; transition:background var(--duration-base) var(--easing-standard)}
 :focus-visible {outline:2px solid var(--color-primary); outline-offset:2px}
 .stage {
   color:var(--color-on-primary); background:var(--color-primary);
-  display:flex; flex-direction:column; padding:24px 32px;
+  display:flex; align-items:center; gap:24px; padding:12px var(--inset); position:relative;
 }
-.scene {display:flex; align-items:center; flex:1; justify-content:space-between; position:relative}
-.scene::before {
-  content:""; position:absolute; inset:-24px -32px 0 30%; pointer-events:none;
-  background:repeating-linear-gradient(28.5deg,transparent 0 25px,rgba(255,255,255,.1) 25px 26px),
-    repeating-linear-gradient(-28.5deg,transparent 0 25px,rgba(255,255,255,.1) 25px 26px);
-  mask-image:radial-gradient(ellipse 67% 68% at 68% 45%,var(--color-dark-base) 5%,transparent 100%);
+.stage::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:repeating-linear-gradient(28.5deg,transparent 0 20px,rgba(255,255,255,.1) 20px 21px),
+    repeating-linear-gradient(-28.5deg,transparent 0 20px,rgba(255,255,255,.1) 20px 21px);
+  mask-image:linear-gradient(90deg,var(--color-dark-base),transparent 52%);
 }
-.reading {z-index:1; padding:12px 0 24px}
-.reading strong {display:inline-block; font-size:clamp(32px,5vw,48px); letter-spacing:-1px; margin:8px 0}
-.reading span {font-size:16px; font-weight:600}
-.insight {margin-top:32px}
-.insight p {margin-top:8px; min-height:3em; max-width:30ch}
-.vessel {width:46%; max-width:224px; position:relative; text-align:center; font-weight:600}
-#budget {display:block; width:100%}
+.reading {display:flex; align-items:center; gap:16px; flex:1; font-weight:600}
+.reading strong {display:inline-block; font-size:32px; letter-spacing:-.5px; margin:4px 0}
+#budget {display:block; width:76px}
 a svg {vertical-align:middle}
-.totals {display:grid; grid-template-columns:.55fr 1fr 1.25fr; gap:8px; border-block:1px solid rgba(255,255,255,.3); padding:20px 0}
+.totals {display:flex; justify-content:space-between; gap:16px; width:54%; border-left:1px solid rgba(255,255,255,.38); padding:8px 20px 8px 40px}
 .totals strong {display:block; margin-top:6px; font-size:24px; letter-spacing:-.3px}
-.player {display:flex; gap:16px; align-items:center; padding-top:16px}
+.chart-panel {padding:16px var(--inset)}
+.insight {display:flex; gap:12px; align-items:baseline; margin-bottom:12px; color:var(--color-secondary)}
+.insight h3 {font-size:16px; color:var(--color-primary); white-space:nowrap}
+.player {display:flex; gap:16px; align-items:center; padding-top:8px}
 #play {
-  background:var(--color-on-primary); color:var(--color-primary);
+  background:var(--color-primary); color:var(--color-on-primary);
   min-width:108px; padding:12px 16px; display:inline-flex;
   align-items:center; justify-content:center; gap:8px;
 }
-#play:hover {background:var(--color-surface-alt)}
-#time {white-space:nowrap; font-weight:600; text-align:right; min-width:94px}
-.stage :focus-visible {outline-color:var(--color-surface)}
-form {display:grid; gap:8px; padding:20px 24px 24px; background:var(--color-surface-alt)}
-.form-head {display:flex; justify-content:space-between; align-items:center; margin-bottom:4px}
-#reset-settings {color:var(--color-primary); min-width:44px}
+#play:hover {background:var(--color-secondary)}
+#time {white-space:nowrap; font-weight:600; min-width:64px; text-align:right}
+#reset-settings {display:inline-flex; align-items:center; gap:6px; color:var(--color-primary); justify-content:center; min-width:68px}
 #reset-settings:hover {text-decoration:underline}
-label {display:grid; grid-template-columns:1fr auto; align-items:center; font-weight:600}
-label span+span {color:var(--color-primary)}
-select {grid-column:1/-1; background:var(--color-surface); margin-top:8px; border:1px solid var(--line); padding:8px 12px}
-.threshold {font-size:14px; color:var(--color-secondary); margin-bottom:8px}
+.route-panel {padding:16px var(--inset); border-top:1px solid var(--line)}
+#parameters {display:grid; gap:0 24px; grid-template-columns:repeat(4,minmax(0,1fr)) 168px; background:var(--color-surface-alt); padding:16px var(--inset) 4px}
+#parameters label {display:flex; flex-direction:column; gap:2px; min-width:0; font-weight:600}
+#parameters label span {font-weight:700; color:var(--color-primary)}
+select {background:var(--color-surface); border:1px solid var(--line); padding:8px}
+#destination {margin-top:6px}
+#speed {font-weight:600}
 input[type=range] {
   --ink:var(--color-primary); --track:rgba(0,31,92,.24);
-  grid-column:1/-1; min-width:0; width:100%; appearance:none;
+  min-width:0; width:100%; appearance:none;
   background:linear-gradient(to right, var(--ink) 0 var(--progress),var(--track) var(--progress) 100%) center / 100% 4px no-repeat;
 }
-#clock {--ink:var(--color-surface); --track:rgba(255,255,255,.4)}
 input[type=range]::-webkit-slider-thumb {appearance:none; width:16px; height:16px; border-radius:50%; background:var(--ink)}
 input[type=range]::-moz-range-thumb {width:16px; height:16px; border:none; border-radius:50%; background:var(--ink)}
 .sr-only {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
 
-@media(max-width:850px) {
-  .simulator {grid-template-columns:100%}
-  form {grid-template-columns:1fr 1fr; gap:8px 24px}
-  .form-head,.threshold {grid-column:1/-1}
-  .threshold {order:1; margin:0}
-  .vessel {max-width:216px}
+@media(max-width:825px) {
+  .simulator {--inset:16px}
+  #parameters {column-gap:14px; grid-template-columns:repeat(4,minmax(0,1fr)) 144px}
+  .totals {padding-inline:20px 0; gap:12px}
+  .reading {gap:8px}
+  .player {gap:10px}
+}
+@media(max-width:740px) {
+  #parameters {grid-template-columns:1fr 1fr; gap:0 24px; padding-bottom:12px}
+  #parameters label:last-child {grid-column:1/-1; flex-direction:row; align-items:center; justify-content:space-between}
+  #destination {margin:0}
+  .insight {display:block}
+  .insight h3 {margin-bottom:6px}
+  .insight p {min-height:3em}
+  .totals {padding-inline:0; border:0}
+  .totals strong {font-size:20px}
+  .reading strong {font-size:24px}
 }
 @media(max-width:640px) {
   body {width:calc(100% - 32px)}
@@ -111,25 +127,25 @@ input[type=range]::-moz-range-thumb {width:16px; height:16px; border:none; borde
   header img {width:116px; height:auto}
   figure {margin-bottom:32px}
   picture img {max-width:470px; margin-inline:auto}
-  form {display:flex; flex-direction:column; padding:12px 16px 16px; gap:0}
-  .threshold {order:0; margin-bottom:12px}
-  .stage {padding:16px}
-  .totals {grid-template-columns:.6fr 1fr 1.2fr; padding:16px 0}
-  .totals strong {font-size:20px}
-  .totals .label {display:block; min-height:2.8em}
-  .player {padding-top:12px; gap:10px}
-  #play {min-width:84px; padding:10px 8px; gap:4px}
-  .scene::before {inset:-16px -16px 0 20%}
-  .reading {padding:8px 0 16px; max-width:65%}
-  .vessel {width:38%; margin-right:-3%}
-  .insight {margin-top:20px}
-  .insight h3 {font-size:16px}
-  .insight p {min-height:4.5em}
+  .simulator {--inset:12px}
+  .stage {display:block; padding-block:8px 12px}
+  .reading {justify-content:flex-start; gap:20px}
+  #budget {width:60px}
+  .totals {width:100%; padding-top:8px; margin-top:8px; border-top:1px solid rgba(255,255,255,.38); padding-bottom:0}
+  .totals strong {font-size:18px; margin-top:4px}
+  #reset-settings {min-width:44px}
+  #reset-settings span {display:none}
+  .player {display:grid; grid-template-columns:1fr auto auto auto; gap:0 10px; padding-top:0}
+  #clock {grid-row:1; grid-column:1/-1}
+  #play {min-width:0; width:100%; gap:6px; padding-inline:0}
+  #speed {padding-inline:4px}
+  .chart-panel {padding-block:12px}
 }
-@media(max-width:365px) {
-  .totals {grid-template-columns:.5fr 1fr 1fr}
-  .player {display:grid; grid-template-columns:auto 1fr}
-  #time {grid-column:2; grid-row:1}
-  #clock {grid-row:2}
-  .insight p {min-height:6em}
+@media(max-width:370px) {
+  .totals {gap:6px}
+  .totals .label {letter-spacing:0}
+  #parameters {column-gap:12px}
+  #reset-settings {min-width:44px}
+  .player {gap:0 5px}
+  .insight p {min-height:4.5em}
 }

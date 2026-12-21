@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 562" width="360" height="562" role="img" aria-labelledby="title desc">
 <title id="title">How a buyback settles</title>
-<desc id="desc">Funds stay in the DAO until the trade. Stream Budget raises the offer by 1 USDC per hour up to 24. In this example, the solver returns 1,000 tokens for 18 USDC. The DAO burns them and the next offer starts at zero.</desc>
+<desc id="desc">Funds stay in the DAO until the trade. Stream Budget raises the offer by 100 USDC per hour up to 2,000. In this example, the solver returns 1,000 tokens for 1,005 USDC. The DAO burns them and the next offer starts at zero.</desc>
 <metadata><![CDATA[Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
 Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
@@ -153,8 +153,8 @@ text{font-family:Manrope,system-ui,sans-serif;font-weight:600;fill:#001f5c;text-
 <rect width="360" height="562" rx="16" fill="#f5f8ff"/>
 <rect x="0" y="0" width="104" height="345" fill="url(#grid)" opacity=".61"/><use href="#budget" transform="translate(51 60) scale(0.55)"/>
 <text class="heading start" x="108" y="56" font-size="19">Stream Budget</text>
-<text class="body start" x="108" y="79" font-size="15">The offer grows by 1 USDC</text>
-<text class="body start" x="108" y="100" font-size="15">per hour, up to 24 USDC.</text>
+<text class="body start" x="108" y="79" font-size="15">At 100 USDC per hour,</text>
+<text class="body start" x="108" y="100" font-size="15">the offer caps at 2,000.</text>
 <use href="#exchange" transform="translate(51 171) scale(0.55)"/>
 <text class="heading start" x="108" y="167" font-size="19">Open Fill</text>
 <text class="body start" x="108" y="190" font-size="15">The DAO requires at least</text>
@@ -172,7 +172,7 @@ text{font-family:Manrope,system-ui,sans-serif;font-weight:600;fill:#001f5c;text-
 <text class="heading light" x="70" y="492" font-size="16">treasury</text>
 <text class="heading light" x="306" y="481" font-size="16">Solver</text>
 <g color="#ffffff"><path d="M128 476H265M265 490H128" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M-7 -6L0 0L-7 6" transform="translate(265 476) rotate(0)" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7 -6L0 0L-7 6" transform="translate(128 490) rotate(180)" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g><text class="light" x="196" y="464" font-size="15">18 USDC</text>
+<path d="M-7 -6L0 0L-7 6" transform="translate(265 476) rotate(0)" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7 -6L0 0L-7 6" transform="translate(128 490) rotate(180)" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g><text class="light" x="196" y="464" font-size="15">1,005 USDC</text>
 <text class="light" x="196" y="517" font-size="15">1,000 tokens</text>
 
 </svg>

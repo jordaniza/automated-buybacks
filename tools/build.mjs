@@ -16,7 +16,9 @@ const data = (p, mime) =>
 const svg = (p) => data(p, "image/svg+xml");
 const text = read("README.md");
 const articleTitle = text.match(/^# (.+)$/m)[1];
-const script = read("demo/simulation.js");
+const scripts = ["auction-chart", "route", "simulation"]
+  .map((name) => "<script>" + read("demo/" + name + ".js") + "</script>")
+  .join("\n");
 const sim = read("demo/index.html")
   .match(/<section id="simulation"[\s\S]*?<\/section>\s*<footer/)[0]
   .replace(/\s*<footer$/, "");
@@ -52,7 +54,9 @@ md.renderer.rules.image = (tokens, i) => {
     p = t.attrGet("src");
   const mobile = svg(p.replace(".svg", "-mobile.svg"));
   return (
-    '<picture><source media="screen and (max-width: 640px)" srcset="' +
+    "<picture" +
+    (p.endsWith("/auction.svg") ? " data-auction" : "") +
+    '><source media="screen and (max-width: 640px)" srcset="' +
     mobile +
     '"><img src="' +
     svg(p) +
@@ -65,6 +69,10 @@ md.renderer.rules.image = (tokens, i) => {
 const article = md
   .render(text)
   .replace(/<h1 .*?<\/h1>/, "")
+  .replace(
+    /<p><picture data-auction>(.*?)<\/picture><\/p>/g,
+    '<figure class="auction-fallback"><picture>$1</picture></figure>',
+  )
   .replace(
     /<p><picture>(.*?)<\/picture><\/p>/g,
     "<figure><picture>$1</picture></figure>",
@@ -80,6 +88,10 @@ const styles =
   read("demo/guide.css").replace(/assets\/(sora|manrope)\.woff2/g, (_, font) =>
     data("demo/assets/" + font + ".woff2", "font/woff2"),
   ) +
+  "\n" +
+  read("demo/auction-chart.css") +
+  "\n" +
+  read("demo/route.css") +
   "\n" +
   fs.readFileSync(new URL("article.css", import.meta.url), "utf8");
 const licenses = ["sora", "manrope"]
@@ -121,7 +133,7 @@ ${licenses}
     <img width="122" height="32" alt="Aragon" src="${svg("demo/assets/ar-logo-blue.svg")}">
     <a href="#top">Back to top ${next}</a>
   </footer>
-  <script>${script}</script>
+  ${scripts}
 </body>
 </html>
 `;

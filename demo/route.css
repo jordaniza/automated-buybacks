@@ -1,0 +1,145 @@
+/* The same flow fits the wide article, embedded demo, and phone layout. */
+#solver-route {
+  container-type: inline-size;
+  font: 500 13px/1.4 var(--font-body), system-ui, sans-serif;
+  color: var(--color-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.route-flow {
+  display: grid;
+  grid-template-columns: 1fr .32fr 2fr .32fr 1fr;
+  gap: 12px;
+  align-items: center;
+}
+.route-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.route-solver, .route-end { text-align: center }
+.route-end b, .route-pools b {
+  display: block;
+  font: 600 16px/1.3 var(--font-heading), system-ui, sans-serif;
+}
+.route-end b { color: var(--color-on-surface); margin: 8px 0 5px }
+.route-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  vertical-align: bottom;
+}
+.route-pools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 5px;
+}
+.route-pools div {
+  border-radius: var(--radius-sm);
+  padding: 5px 0;
+  background: var(--color-surface-alt);
+}
+.route-pools b { margin-top: 2px; font-size: 15px }
+.route-pools svg { display: none }
+.route-best svg { display: inline; vertical-align: -2px }
+.route-pools .route-best {
+  color: var(--color-primary);
+  font-weight: 700;
+  background: #e3ecff;
+}
+.route-arrow {
+  border-top: 1.5px solid var(--color-accent);
+  position: relative;
+}
+.route-arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -4px;
+  width: 6px;
+  height: 6px;
+  border-top: 1.5px solid var(--color-accent);
+  border-right: 1.5px solid var(--color-accent);
+  transform: rotate(45deg);
+}
+.route-profit {
+  display: flex;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  margin-top: 12px;
+  text-align: center;
+}
+.route-math { display: inline-flex; gap: 5px; align-items: baseline }
+.route-math b { color: var(--color-primary) }
+.route-profit > span:first-child { font-weight: 700 }
+@container (min-width: 541px) {
+  .route-profit > span:first-child { border-right: 1px solid var(--line); padding-right: 12px }
+}
+@container (max-width: 700px) {
+  .route-flow { gap: 6px; grid-template-columns: 1fr 16px 1.8fr 16px 1fr }
+  .route-end b { font-size: 14px }
+  .route-pools b { font-size: 14px }
+}
+@container (max-width: 540px) {
+  .route-flow { grid-template-columns: 1fr; gap: 10px }
+  .route-end {
+    display: grid;
+    text-align: left;
+    align-items: center;
+    grid-template-columns: 1fr auto;
+    gap: 0 8px;
+  }
+  .route-end b { margin: 0; grid-row: 1; grid-column: 2 }
+  .route-end > span:last-child { grid-column: 2; text-align: right }
+  .route-action { justify-content: flex-end }
+  .route-solver { text-align: left }
+  .route-pools { text-align: center }
+  .route-arrow {
+    border: 0;
+    height: 0;
+    width: 14px;
+    transform: translate(0, -6px) rotate(90deg);
+    border-top: 1.5px solid var(--color-accent);
+  }
+  .route-profit {
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+  }
+}
+@container (max-width: 300px) {
+  .route-math { font-size: 12px; gap: 3px }
+  .route-label { letter-spacing: 0 }
+}
+
+#solver-route[data-phase="offer"] .route-dao b,
+#solver-route[data-phase="deliver"] .route-destination {
+  color: var(--color-primary);
+}
+#solver-route[data-phase="swap"] .route-best {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .route-end, .route-pools div { transition: color .2s, background .2s }
+  #solver-route[data-phase="offer"] .route-out::before,
+  #solver-route[data-phase="deliver"] .route-in::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    animation: route-travel 1s ease-in-out var(--route-delay) both paused;
+  }
+}
+@keyframes route-travel {
+  from { left: 0; opacity: 0 }
+  20%, 80% { opacity: 1 }
+  to { left: 100%; opacity: 0 }
+}

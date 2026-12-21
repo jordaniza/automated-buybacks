@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-labelledby="title desc">
 <title id="title">Two possible outcomes of a reverse Dutch auction</title>
-<desc id="desc">The offer for 1,000 tokens increases by 1 USDC per hour. The assumed market value is 16 USDC. With 2 USDC for costs and margin, the solver accepts 18 USDC at hour 18. The offer resets and rises again. The dashed line shows the alternative if no one fills. At hour 24, the offer reaches its 24 USDC cap and waits.</desc>
+<desc id="desc">The offer for 1,000 tokens rises by 100 USDC per hour. With 1,000 USDC in market value, 2 for execution and 3 for margin, the solver accepts 1,005 at 10 hours 3 minutes. The offer resets and another fill occurs at 20 hours 6 minutes. The dashed line shows the alternative if nobody accepts. At hour 20, the offer reaches its 2,000 USDC cap and waits.</desc>
 <metadata><![CDATA[Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
 Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
@@ -122,32 +122,33 @@ text{font-family:Manrope,system-ui,sans-serif;font-weight:600;fill:#001f5c;text-
 </defs>
 <rect width="960" height="480" rx="16" fill="#f5f8ff"/>
 <text class="start heading" x="36" y="45" font-size="23">Offer for 1,000 tokens</text>
-<text class="primary end" x="912" y="44" font-size="18">1 USDC per hour</text>
-<rect x="72" y="186" width="840" height="20" fill="url(#margin)"/><path d="M72 366H912" fill="none" stroke="#001f5c" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
-<text class="end" x="56" y="371" font-size="18">0</text>
-<path d="M72 286H912" fill="none" stroke="#001f5c" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
-<text class="end" x="56" y="291" font-size="18">8</text>
-<path d="M72 206H912" fill="none" stroke="#001f5c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 5"/>
-<text class="end" x="56" y="211" font-size="18">16</text>
-<path d="M72 186H576" fill="none" stroke="#0037d2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
-<text class="end primary" x="56" y="191" font-size="18">18</text>
-<path d="M72 126H912" fill="none" stroke="#001f5c" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
-<text class="end" x="56" y="131" font-size="18">24</text>
-<text class="" x="72" y="395" font-size="18">0h</text>
-<text class="" x="240" y="395" font-size="18">6h</text>
-<text class="" x="408" y="395" font-size="18">12h</text>
-<text class="primary" x="576" y="395" font-size="18">18h</text>
-<text class="" x="744" y="395" font-size="18">24h</text>
-<text class="" x="912" y="395" font-size="18">30h</text>
-<path fill="url(#offer)" d="M72 366L576 186V366L912 246V366Z"/><path d="M72 366L576 186V366L912 246" fill="none" stroke="#0037d2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M576 186L744 126H912" fill="none" stroke="#001f5c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
-<path d="M570 356L576 366L582 356" fill="none" stroke="#0037d2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-<circle cx="576" cy="186" r="8" fill="#0037d2" stroke="#ffffff" stroke-width="2"/><text class="end" x="912" y="107" font-size="18">Without a fill, the offer waits at 24 USDC</text>
-<text class="primary end" x="564" y="167" font-size="18">Fill at 18 USDC</text>
-<text class="end" x="912" y="232" font-size="18">Market value · 16 USDC</text>
-<text class="primary" x="828" y="330" font-size="18">Next offer</text>
-<text class="primary" x="385" y="343" font-size="18">Reset to zero</text>
-<path d="M450 337H523Q536 337 536 350V360L531 355M536 360L541 355" fill="none" stroke="#0037d2" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-<rect x="32" y="418" rx="8" width="896" height="46" fill="#0037d2"/><text class="light" x="480" y="447" font-size="18">The solver needs 16 USDC for tokens plus 2 USDC for costs and margin.</text>
+<text class="primary end" x="912" y="44" font-size="18">100 USDC per hour</text>
+<path d="M95 366.0H906" fill="none" stroke="#001f5c" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
+<text class="end" x="79" y="371.0" font-size="18">0</text>
+<path d="M95 306.0H906" fill="none" stroke="#001f5c" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
+<text class="end" x="79" y="311.0" font-size="18">500</text>
+<path d="M95 245.4H906" fill="none" stroke="#001f5c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 5"/>
+<text class="end primary" x="79" y="250.4" font-size="18">1,005</text>
+<path d="M95 186.0H906" fill="none" stroke="#001f5c" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
+<text class="end" x="79" y="191.0" font-size="18">1,500</text>
+<path d="M95 126.0H906" fill="none" stroke="#001f5c" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
+<text class="end" x="79" y="131.0" font-size="18">2,000</text>
+<text class="" x="95.0" y="395.0" font-size="18">0h</text>
+<text class="" x="230.17" y="395.0" font-size="18">4h</text>
+<text class="" x="365.33" y="395.0" font-size="18">8h</text>
+<text class="" x="500.5" y="395.0" font-size="18">12h</text>
+<text class="" x="635.67" y="395.0" font-size="18">16h</text>
+<text class="" x="770.83" y="395.0" font-size="18">20h</text>
+<text class="" x="906.0" y="395.0" font-size="18">24h</text>
+<path fill="url(#offer)" d="M95 366.0L434.61 245.4V366.0L774.21 245.4V366.0L906 319.2V366.0Z"/><path d="M95 366.0L434.61 245.4V366.0L774.21 245.4V366.0L906 319.2" fill="none" stroke="#0037d2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M434.61 245.4L770.83 126.0H906" fill="none" stroke="#001f5c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M429.61 357.0L434.61 366.0L439.61 357.0" fill="none" stroke="#0037d2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="434.61" cy="245.4" r="8" fill="#0037d2" stroke="#ffffff" stroke-width="2"/><path d="M769.21 357.0L774.21 366.0L779.21 357.0" fill="none" stroke="#0037d2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="774.21" cy="245.4" r="8" fill="#0037d2" stroke="#ffffff" stroke-width="2"/><text class="end" x="912" y="107" font-size="18">Without a fill, the offer waits at 2,000 USDC</text>
+<text class="primary end" x="424.61" y="226.4" font-size="18">Fill at 10h 03m</text>
+<text class="primary" x="774.21" y="226.4" font-size="18">Fill at 20h 06m</text>
+<text class="primary" x="297" y="341" font-size="18">Reset to zero</text>
+<path d="M362 335H385Q398 335 398 348V360L393 355M398 360L403 355" fill="none" stroke="#0037d2" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="32" y="418" rx="8" width="896" height="46" fill="#0037d2"/><text class="light" x="480" y="447" font-size="18">The solver needs 1,005 USDC to cover 1,000 for tokens, 2 for execution and 3 for margin.</text>
 
 </svg>
