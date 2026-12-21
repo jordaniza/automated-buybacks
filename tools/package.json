@@ -1,0 +1,11 @@
+{
+  "name": "automated-buybacks-article",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "markdown-it": "15.2.0"
+  }
+}

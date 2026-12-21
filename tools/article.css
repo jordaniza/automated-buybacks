@@ -1,0 +1,518 @@
+/* Article layout */
+body {
+  width: 100%;
+  --measure: min(100% - 48px, 730px);
+  --wide: min(100% - 48px, 960px);
+}
+header,
+footer,
+.cover-inner {
+  width: var(--wide);
+  margin: auto;
+}
+header {
+  height: 80px;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 0 48px;
+}
+footer svg {
+  transform: rotate(180deg);
+}
+header a,
+footer a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cover {
+  overflow: hidden;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  position: relative;
+}
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      29.25deg,
+      transparent 0 32px,
+      rgba(255, 255, 255, 0.16) 32px 33px
+    ),
+    repeating-linear-gradient(
+      -29.25deg,
+      transparent 0 32px,
+      rgba(255, 255, 255, 0.16) 32px 33px
+    );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 15%,
+    var(--color-dark-base) 80%
+  );
+}
+.cover-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  padding-block: 20px;
+}
+.cover-inner > div {
+  padding-block: 32px;
+}
+.cover-art {
+  width: 42%;
+  flex-shrink: 0;
+}
+.cover h1 {
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.cover p.label {
+  color: inherit;
+  margin-bottom: 16px;
+}
+article {
+  padding: 48px 0 64px;
+}
+article > p,
+article > h2,
+article > h3,
+article > ul,
+.table-wrapper {
+  width: var(--measure);
+  max-width: none;
+  margin: 20px auto 0;
+}
+article > p,
+article > ul {
+  font-size: 18px;
+  line-height: 1.68;
+}
+article > p:first-child {
+  margin-top: 0;
+  font-size: 20px;
+}
+article > h2 {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+article > h3 {
+  margin-top: 36px;
+  font-size: 24px;
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+article > h2 + h3 {
+  margin-top: 28px;
+}
+article > h3 + p {
+  margin-top: 16px;
+}
+article a {
+  display: inline;
+  padding: 0;
+  font-size: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(0, 55, 210, 0.35);
+}
+article a:hover {
+  color: var(--color-secondary);
+  text-decoration-color: currentColor;
+}
+article a[download]::after {
+  content: "CSV";
+  padding-left: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: super;
+}
+article > ul {
+  padding-left: 24px;
+}
+article > ul li::marker {
+  color: var(--color-primary);
+}
+article > ul li {
+  padding-left: 6px;
+  margin-block: 12px;
+  text-wrap: pretty;
+}
+article > ul strong,
+article > p strong {
+  font:
+    700 1em/1.5 var(--font-body),
+    system-ui,
+    sans-serif;
+}
+code {
+  font:
+    600 0.94em/1.5 var(--font-body),
+    system-ui,
+    sans-serif;
+  color: var(--color-secondary);
+  background: var(--color-surface-alt);
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+article > figure,
+#simulation {
+  width: var(--wide);
+  margin: 32px auto;
+}
+#simulation {
+  scroll-margin-top: 24px;
+  margin-top: 48px;
+}
+#simulation h2 {
+  font-size: 24px;
+  letter-spacing: -0.3px;
+}
+#simulation p.article {
+  max-width: none;
+}
+.table-wrapper {
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  color: var(--color-secondary);
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 16px;
+  text-align: left;
+  vertical-align: middle;
+}
+th {
+  color: var(--color-on-secondary);
+  background: var(--color-secondary);
+  font-weight: 600;
+  font-size: 14px;
+}
+th:first-child {
+  width: 20%;
+}
+th:nth-child(2) {
+  width: 35%;
+}
+td {
+  background: var(--color-surface-alt);
+  border-bottom: 1px solid var(--line);
+}
+td:first-child {
+  font-weight: 700;
+}
+tr:last-child td {
+  border: 0;
+}
+.table-wrapper + p {
+  font-size: 14px;
+  margin-top: 12px;
+  color: var(--color-secondary);
+}
+.table-wrapper + p em {
+  font-style: normal;
+}
+#get-started ~ ul a {
+  font-size: 16px;
+}
+#get-started ~ ul {
+  list-style: none;
+  padding: 0;
+}
+#get-started ~ ul li {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+  margin: 0;
+}
+#get-started ~ ul li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+#get-started ~ ul li a {
+  display: block;
+  text-decoration: none;
+  position: relative;
+  padding: 4px 24px 4px 0;
+}
+#get-started ~ ul li a::after {
+  content: "→";
+  position: absolute;
+  right: 4px;
+  font-family: system-ui, sans-serif;
+}
+#get-started ~ ul li a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 740px) {
+  body {
+    --wide: calc(100% - 32px);
+    --measure: var(--wide);
+  }
+  header {
+    height: 76px;
+  }
+  .cover-inner {
+    padding-block: 8px;
+  }
+  .cover-art {
+    width: 39%;
+  }
+  .cover h1 {
+    font-size: 32px;
+  }
+  article {
+    padding: 28px 0 40px;
+  }
+  article > p:first-child {
+    font-size: 18px;
+  }
+  article > p,
+  article > ul {
+    font-size: 16px;
+    margin-top: 16px;
+  }
+  article > h2 {
+    font-size: 26px;
+    margin-top: 36px;
+    padding-top: 28px;
+  }
+  article > h3 {
+    font-size: 21px;
+    margin-top: 28px;
+  }
+  article > figure {
+    margin: 24px auto;
+  }
+  th,
+  td {
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 499px) {
+  .cover-inner {
+    min-height: 224px;
+  }
+  .cover h1 {
+    max-width: 9ch;
+    font-size: clamp(28px, 7.8vw, 34px);
+  }
+  .cover-art {
+    width: 48%;
+    position: absolute;
+    right: -4%;
+    bottom: 24px;
+  }
+  .cover-inner > div {
+    z-index: 1;
+  }
+  .cover::before {
+    opacity: 0.65;
+  }
+}
+@media (max-width: 365px) {
+  .cover-art {
+    width: 42%;
+  }
+  th,
+  td {
+    padding: 10px 5px;
+  }
+  th:nth-child(2) {
+    width: 38%;
+    hyphens: auto;
+  }
+}
+
+/* Printed copy keeps the full-width diagrams and shows the simulation's current snapshot. */
+@page {
+  size: A4;
+  margin: 16mm 18mm;
+}
+@media print {
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  body {
+    --measure: 100%;
+    --wide: 100%;
+  }
+  header {
+    height: auto;
+    margin-bottom: 12pt;
+  }
+  footer,
+  header a,
+  .player,
+  #reset-settings,
+  form input,
+  #simulation p.article {
+    display: none;
+  }
+  .cover-inner {
+    padding-inline: 20pt;
+    height: 110pt;
+  }
+  .cover h1 {
+    font-size: 26pt;
+  }
+  .cover-art {
+    width: 31%;
+  }
+  article {
+    padding: 0;
+  }
+  article > p:first-child {
+    font-size: 12pt;
+    margin-top: 14pt;
+  }
+  article > p,
+  article > ul {
+    font-size: 10.5pt;
+    line-height: 1.48;
+    margin-top: 8pt;
+  }
+  article > ul li {
+    margin: 5pt 0;
+  }
+  article > h2,
+  article > h3 {
+    break-after: avoid;
+    padding-top: 0;
+    border: 0;
+    margin-top: 18pt;
+    font-size: 18pt;
+  }
+  article > h3 {
+    font-size: 14pt;
+    margin-top: 13pt;
+  }
+  article > h3 + p,
+  article > h2 + h3 {
+    margin-top: 8pt;
+  }
+  article > figure,
+  #simulation,
+  .table-wrapper {
+    margin: 12pt auto;
+    break-inside: avoid;
+  }
+  article > figure img {
+    width: 82%;
+    margin: auto;
+    max-width: none;
+  }
+  #how-does-a-buyback-work,
+  #configuring-a-buyback,
+  #automated-buybacks-in-practice {
+    break-before: page;
+    margin-top: 0;
+  }
+  #simulation h2 {
+    margin-bottom: 8pt;
+    font-size: 16pt;
+  }
+  #simulation {
+    break-before: page;
+  }
+  .simulator {
+    grid-template-columns: 1.5fr 1fr;
+    box-shadow: none;
+    border: 1px solid var(--line);
+  }
+  .stage {
+    padding: 12px;
+  }
+  .simulator form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 16px;
+  }
+  .simulator .threshold {
+    order: 0;
+  }
+  .reading strong {
+    font-size: 26px;
+  }
+  .totals strong {
+    font-size: 18px;
+  }
+  .totals .label {
+    font-size: 10px;
+  }
+  th,
+  td {
+    padding: 8pt;
+    font-size: 10pt;
+  }
+  #get-started ~ ul li {
+    padding: 1pt;
+  }
+  #get-started ~ ul a {
+    font-size: 10.5pt;
+  }
+}
+@media print {
+  #configuring-a-buyback {
+    break-before: auto;
+    margin-top: 14pt;
+  }
+  .simulator form {
+    gap: 10px;
+    padding: 8px 12px;
+  }
+  .simulator .vessel {
+    max-width: 150px;
+  }
+  .simulator .totals {
+    padding: 10px 0;
+  }
+  .simulator .reading {
+    padding: 0 0 8px;
+  }
+  .simulator .form-head {
+    margin: 0;
+  }
+  .simulator .insight {
+    margin-top: 12px;
+  }
+  .simulator .threshold {
+    margin-bottom: 0;
+  }
+  .simulator select {
+    min-height: 28px;
+    padding: 4px;
+  }
+  .simulator .totals .label {
+    min-height: 0;
+  }
+  .note {
+    font-size: 9pt;
+    margin-top: 6pt;
+  }
+  #how-much-are-you-willing-to-pay {
+    break-before: page;
+    margin-top: 0;
+  }
+  #get-started ~ ul li a::after {
+    content: none;
+  }
+}

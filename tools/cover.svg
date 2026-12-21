@@ -1,0 +1,54 @@
+<svg class="cover-art" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#ffffff"/><stop offset="1" stop-color="#719fff"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#0037d2"/><stop offset="1" stop-color="#001f5c"/>
+    </linearGradient>
+    <linearGradient id="topcoat" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#719fff"/><stop offset="1" stop-color="#0037d2"/>
+    </linearGradient>
+    <g id="slab" stroke="#719fff" stroke-width="1.8" stroke-linejoin="round">
+      <path fill="url(#edge)" d="M-59 0v16L0 49l59-33V0L0 33Z"/>
+      <path fill="url(#topcoat)" d="M-59 0 0-33 59 0 0 33Z"/>
+      <path fill="none" d="M0 33V49"/>
+    </g>
+    <g id="lit" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round">
+      <path fill="#719fff" d="M-59 0v14L0 47l59-33V0L0 33Z"/>
+      <path fill="#b6cef0" d="M-59 0v14L0 47V33Z"/>
+      <path fill="url(#glass)" d="M-59 0 0-33 59 0 0 33Z"/>
+    </g>
+    <path id="cast" fill="#001f5c" opacity=".4" d="M-59 0 0-33 59 0 0 33Z"/>
+  </defs>
+  <g stroke="#ffffff" stroke-width="1.5" fill="none" opacity=".85">
+    <path d="M73 174 213 96 349 172 212 248Z" stroke-dasharray="5 5"/>
+  </g>
+  <g transform="translate(207 98)">
+    <use href="#cast"/>
+    <use href="#slab" y="-29"/>
+    <use href="#lit" y="-51"/>
+  </g>
+  <g transform="translate(74 174)">
+    <use href="#cast"/>
+    <use href="#slab" y="-29"/>
+    <use href="#lit" y="-52"/>
+    <use href="#slab" y="-75"/>
+  </g>
+  <g transform="translate(347 174)">
+    <use href="#cast"/>
+    <use href="#slab" y="-29"/>
+    <use href="#slab" y="-52"/>
+    <use href="#slab" y="-75"/>
+    <use href="#lit" y="-98"/>
+  </g>
+  <g transform="translate(210 249)">
+    <use href="#cast"/>
+    <use href="#slab" y="-32"/>
+    <use href="#slab" y="-57"/>
+    <use href="#slab" y="-82"/>
+    <path d="M-59-82v-37M59-82v-37" stroke="#ffffff" stroke-dasharray="3 3" opacity=".9"/>
+    <use href="#lit" y="-119"/>
+    <path stroke="#0037d2" fill="none" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" d="m-20-125h38l-7-7m9 20h-38l7 7"/>
+  </g>
+</svg>
